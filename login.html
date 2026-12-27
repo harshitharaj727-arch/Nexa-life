@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - NexaLife</title>
+  <link rel="stylesheet" href="/nexalife/assets/css/style.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <h1>NexaLife</h1>
+    <p>Your personal life management system</p>
+    <div id="error" class="alert" hidden></div>
+    <form id="login-form">
+      <label>Email<input type="email" name="email" required></label>
+      <label>Password<input type="password" name="password" required></label>
+      <button type="submit">Sign in</button>
+    </form>
+    <p><a href="/nexalife/forgot-password.html">Forgot password?</a></p>
+    <p>New here? <a href="/nexalife/register.html">Create account</a></p>
+  </main>
+  <script src="/nexalife/assets/js/auth.js"></script>
+</body>
+</html>

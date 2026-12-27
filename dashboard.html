@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - NexaLife</title>
+  <link rel="stylesheet" href="/nexalife/assets/css/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <h2>NexaLife</h2>
+      <nav><a href="/nexalife/dashboard.html">Dashboard</a></nav>
+      <button id="logout">Logout</button>
+    </aside>
+    <section class="content">
+      <h1>Dashboard</h1>
+      <p id="welcome">Loading...</p>
+    </section>
+  </main>
+  <script>
+  fetch('/nexalife/api.php?action=session', {credentials:'same-origin'})
+    .then(r => r.json())
+    .then(result => {
+      if (!result.user) { location.href = '/nexalife/login.html'; return; }
+      document.querySelector('#welcome').textContent = 'Welcome, ' + result.user.full_name;
+    });
+  document.querySelector('#logout').addEventListener('click', async () => {
+    const data = new FormData(); data.set('action', 'logout');
+    const response = await fetch('/nexalife/api.php', {method:'POST', body:data, credentials:'same-origin'});
+    const result = await response.json(); location.href = result.redirect;
+  });
+  </script>
+</body>
+</html>
